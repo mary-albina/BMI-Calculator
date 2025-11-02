@@ -1,4 +1,3 @@
-// server.js
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -13,8 +12,8 @@ const __dirname = path.dirname(__filename);
 // Middleware
 app.use(express.json());
 
-// Serve static frontend (index.html)
-app.use(express.static(path.join(__dirname, "public")));
+// Serve static files directly from the current folder
+app.use(express.static(__dirname));
 
 // API endpoint for BMI calculation
 app.post("/api/calculate-bmi", (req, res) => {
@@ -40,16 +39,3 @@ app.post("/api/calculate-bmi", (req, res) => {
     return res.status(400).json({ error: "Height must be greater than zero" });
   }
 
-  const bmi = weightKg / (heightM * heightM);
-  let category = "";
-
-  if (bmi < 18.5) category = "Underweight";
-  else if (bmi < 25) category = "Normal weight";
-  else if (bmi < 30) category = "Overweight";
-  else category = "Obesity";
-
-  res.json({ bmi: bmi.toFixed(1), category });
-});
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
